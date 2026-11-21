@@ -61,7 +61,7 @@ to the fork, then pull and rerun the installer on the other computer.
 ## Requirements
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
-- `python3` for `babysit-pr`'s `pr-wait` script.
+- Python 3 for the installer and `babysit-pr`'s `pr-wait` script.
 - `council` and `sol-loop` need subagents on other providers' models. T3 Code
   does this with `delegate_task`. Otherwise you need a harness that can run
   those models.

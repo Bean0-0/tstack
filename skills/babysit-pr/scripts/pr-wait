@@ -46,7 +46,7 @@ reports only what comes after.
 from __future__ import annotations
 
 import argparse
-import fcntl
+import errno
 import hashlib
 import html
 import json
@@ -58,6 +58,11 @@ import time
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, NoReturn
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 GATING_BOTS = ("greptile", "macroscope")
 ADVISORY_BOTS = ("coderabbit",)
@@ -209,8 +214,17 @@ def lock(repo: str, pr: int) -> Any:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     handle = open(STATE_DIR / f"{repo.replace('/', '__')}__{pr}.lock", "a+")
     try:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        if os.name == "nt":
+            # Lock beyond the PID so another process can still read it.
+            handle.seek(4096)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as error:
+        if not isinstance(error, BlockingIOError) and not (
+            os.name == "nt" and error.errno == errno.EACCES
+        ):
+            raise
         handle.seek(0)
         pid = handle.read().strip() or "unknown"
         fail(

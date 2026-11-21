@@ -44,6 +44,9 @@ path).
 pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
 ```
 
+On Windows, run `python` followed by the absolute path to `scripts/pr-wait` and
+the same arguments.
+
 It prints one line per real event. It exits 0 when the `--until` condition is
 met or the PR merges, 1 when it needs you (a required check failed, conflicts,
 unresolved threads, PR closed), and 2 on bad input.
