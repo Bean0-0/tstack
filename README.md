@@ -28,11 +28,35 @@ Some skills call others. Install the ones they need too:
 
 ## Install
 
+Clone the fork once on each computer and keep that checkout in place. The
+installer links each skill into the global directories for Antigravity,
+Claude Code, and Codex. It uses directory junctions on Windows and symbolic
+links on macOS.
+
 ```bash
-git clone https://github.com/t3dotgg/tstack
-cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R tstack/skills/* ~/.codex/skills/    # Codex
+git clone https://github.com/Bean0-0/tstack.git
+cd tstack
+python3 scripts/install.py  # macOS
 ```
+
+On Windows, run `python scripts/install.py` from the checkout. Open a fresh
+agent session to discover the skills.
+
+## Update and add skills
+
+GitHub Actions merges `t3dotgg/tstack` into this fork daily. You can also run
+**Sync upstream TStack** manually from the Actions tab. If a merge conflicts,
+the run stops and leaves the fork's `main` branch at its previous commit.
+
+To pick up updates, run `git pull --ff-only` in the checkout on each computer,
+then rerun the installer. Existing skill links pick up edits as soon as the
+checkout updates. Rerunning the installer adds newly available skills and
+cleans up links to removed skills.
+
+Add a personal skill at `custom-skills/<skill-name>/SKILL.md` with `name` and
+`description` in its frontmatter. Keep any supporting files in the same folder.
+Use a unique name across both skill directories. Commit and push the changes
+to the fork, then pull and rerun the installer on the other computer.
 
 ## Requirements
 
