@@ -1,4 +1,6 @@
-# tstack
+# bstack
+
+Bean's fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
 
 The agent skills I use every day, cleaned up so anyone can use them. They work
 in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
@@ -11,7 +13,7 @@ not.
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
+| `council` | "council" | Gets review from Claude Opus and GPT Sol, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
@@ -37,8 +39,8 @@ Claude Code, and Codex. It uses directory junctions on Windows and symbolic
 links on macOS.
 
 ```bash
-git clone https://github.com/Bean0-0/tstack.git
-cd tstack
+git clone https://github.com/Bean0-0/bstack.git
+cd bstack
 python3 scripts/install.py  # macOS
 ```
 
