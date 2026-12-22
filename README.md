@@ -17,15 +17,17 @@ not.
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
-| `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
+| `catch-up` | "catch up" | Summarizes where an old thread stands and recommends a next step. Read-only in this fork. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
+| `grilling` | "grill me" | Questions a plan or idea until every decision is settled. From [mattpocock/skills](https://github.com/mattpocock/skills). |
+| `blast-radius` | `/blast-radius` | Finds what a change could break elsewhere and proves the key safety fact. Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack). |
 
 Some skills call others. Install the ones they need too:
 
 - `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
 - `full-stop` uses `full-send`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
+- `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.
 
 ## Install
 
