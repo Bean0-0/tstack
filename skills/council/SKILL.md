@@ -8,9 +8,9 @@ description: Trigger this if the user says 'council'.
 Before auditing, address outstanding PR comments, fix known issues, and run
 checks (skip fixes to code being replaced).
 
-Run three read-only delegates in parallel (one flagship model from each of
-three different providers at high reasoning effort, such as Claude Opus, GPT
-Sol, and Gemini Pro, or whichever models the user names).
+By default, run two read-only delegates in parallel at high reasoning effort,
+one using Claude Opus and one using GPT Sol. Use Gemini only if the user
+explicitly requests it. Do not select Neon.
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing
@@ -40,7 +40,6 @@ Rounds: 2
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
-| Gemini Pro | 7/10 | 9/10 |
 ```
 
 Write `no score` if a delegate omits one; never invent a score.
